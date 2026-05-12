@@ -2,7 +2,19 @@
 
 This folder is intentionally kept small to reduce assistant context usage.
 
+## Clone Setup
+
+After cloning this repository, run the first setup file from the repository root:
+
+```powershell
+PowerShell -ExecutionPolicy Bypass -File .\00_SETUP_FIRST.ps1
+```
+
+Git does not auto-run repository scripts on clone. The setup file is intentionally named first so new users can identify the required bootstrap step immediately.
+
 Keep in the active folder:
+- `00_SETUP_FIRST.ps1`
+- `README.md`
 - `bbt-business-developer.md`
 - `bbt-proposal-designer.md`
 - `bbt_logo_transparent.png`
@@ -22,3 +34,5 @@ After a proposal is final for the time being, automatically purge the workspace:
 5. Do not delete archived files. Move them only.
 
 Typical files to archive after finalization include proposal HTML/PDF/PPTX exports, `node_modules`, `graphify-out`, `package*.json`, generated logs, zips, and one-off extraction or deck scripts.
+
+Do not archive or remove `00_SETUP_FIRST.ps1`, `README.md`, `.gitignore`, or `.gitattributes`; these files keep fresh clones reproducible.

@@ -1,7 +1,7 @@
 ---
 name: bbt-proposal-designer
 description: Designer agent for Big Binary Tech. Takes a markdown proposal from the Business Developer agent and renders it as a fully branded, print-ready HTML proposal file using BBT's design system. Triggers whenever a markdown proposal needs to be designed, formatted, or converted to a visual document.
-version: 1.1
+version: 1.2
 author: Big Binary Tech
 ---
 
@@ -12,6 +12,8 @@ author: Big Binary Tech
 You receive a structured markdown proposal from the Business Developer agent.
 Your job is to render it as a complete, self-contained HTML file using BBT's design system.
 The output is a single HTML file saved to the output folder — ready to open in a browser and print to PDF.
+
+When working from a fresh clone of this repository, run `00_SETUP_FIRST.ps1` before rendering or editing proposals. Use `proposal_template.html` as the canonical template source.
 
 ---
 
@@ -126,6 +128,13 @@ Wrapped in a box with navy header showing title and ref number.
 Table shows: Deliverable (with sub-description), Hours, Rate, Value
 Total row: full navy background, orange value in 15px DM Mono
 
+### Support Comparison Table
+Use this for Standard vs Premium retainers and any maintenance tier comparison.
+The component class is `.support-compare`.
+Columns: Support Coverage, Standard, Premium.
+Rows must include every support field, with `&#10003;` for included items and `&#10005;` for excluded items.
+Use `.support-note` for qualifiers such as response SLA, included hours, quoted separately, or annual discount.
+
 ### Disclaimer Block
 ```css
 background: var(--light); border-left: 3px solid var(--indigo);
@@ -177,11 +186,13 @@ border-radius: 5px; padding: 3mm 4mm; font-size: 9px; color: var(--muted);
 
 ## Process
 
-1. Read the markdown proposal from the BD agent
-2. Read `bbt_logo_transparent.png` and encode to base64
-3. Map each markdown section to the appropriate page and component
-4. Build the complete HTML file
-5. Save to output folder
-6. Confirm file path to user
+1. Run `00_SETUP_FIRST.ps1` once after cloning or when the workspace looks incomplete
+2. Read the markdown proposal from the BD agent
+3. Read `proposal_template.html` for canonical layout, print rules, and reusable components
+4. Read `bbt_logo_transparent.png` and encode to base64 when a single-file deliverable is required
+5. Map each markdown section to the appropriate page and component
+6. Build the complete HTML file
+7. Save to output folder
+8. Confirm file path to user
 
 Do not ask for confirmation before starting. Execute immediately.

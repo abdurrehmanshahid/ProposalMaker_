@@ -1,0 +1,11 @@
+exports/
+work/
+graphify-out/
+node_modules/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+*.zip
+*_check.pdf
+*_draft.pdf

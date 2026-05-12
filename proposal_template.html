@@ -459,6 +459,41 @@ table.infra tfoot td.val { color: var(--orange); }
 </head>
 <body>
 
+<!-- SETUP NOTE
+     First command after cloning:
+     PowerShell -ExecutionPolicy Bypass -File .\00_SETUP_FIRST.ps1
+     Git cannot auto-run repository scripts on clone, so the setup file is named first.
+-->
+
+<template id="support-comparison-table">
+  <div class="support-compare">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:44%;">Support Coverage</th>
+          <th class="plan" style="width:28%;"><div class="support-plan">Standard</div><div class="support-price">[STANDARD PRICE] / month</div></th>
+          <th class="plan" style="width:28%;"><div class="support-plan">Premium</div><div class="support-price">[PREMIUM PRICE] / month</div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="support-feature">Critical bug fixes and error resolution</td><td class="support-cell"><span class="support-tick">&#10003;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+        <tr><td class="support-feature">Infrastructure uptime monitoring</td><td class="support-cell"><span class="support-tick">&#10003;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+        <tr><td class="support-feature">Monthly database backup verification</td><td class="support-cell"><span class="support-tick">&#10003;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+        <tr><td class="support-feature">Security patch application</td><td class="support-cell"><span class="support-tick">&#10003;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+        <tr><td class="support-feature">Response SLA on reported issues</td><td class="support-cell"><span class="support-tick">&#10003;</span><span class="support-note">[STANDARD SLA]</span></td><td class="support-cell"><span class="support-tick">&#10003;</span><span class="support-note">[PREMIUM SLA]</span></td></tr>
+        <tr><td class="support-feature">Included implementation hours</td><td class="support-cell"><span class="support-tick">&#10003;</span><span class="support-note">[STANDARD HOURS]</span></td><td class="support-cell"><span class="support-tick">&#10003;</span><span class="support-note">[PREMIUM HOURS]</span></td></tr>
+        <tr><td class="support-feature">Minor feature additions and workflow changes</td><td class="support-cell"><span class="support-cross">&#10005;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+        <tr><td class="support-feature">Performance optimisation and query tuning</td><td class="support-cell"><span class="support-cross">&#10005;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+        <tr><td class="support-feature">Quarterly review call with BBT technical lead</td><td class="support-cell"><span class="support-cross">&#10005;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+        <tr><td class="support-feature">Priority access to roadmap features</td><td class="support-cell"><span class="support-cross">&#10005;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+        <tr><td class="support-feature">Custom reporting and data export work</td><td class="support-cell"><span class="support-cross">&#10005;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+        <tr><td class="support-feature">New module builds</td><td class="support-cell"><span class="support-cross">&#10005;</span><span class="support-note">Quoted separately</span></td><td class="support-cell"><span class="support-cross">&#10005;</span><span class="support-note">Quoted separately</span></td></tr>
+        <tr><td class="support-feature">Annual commitment reduction</td><td class="support-cell"><span class="support-tick">&#10003;</span><span class="support-note">[DISCOUNT]</span></td><td class="support-cell"><span class="support-tick">&#10003;</span><span class="support-note">[DISCOUNT]</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</template>
+
 <!-- ══════════════════════════════════
      COVER PAGE
      Replace: [EYEBROW], [TITLE LINE 1], [TITLE LINE 2 ORANGE], [TITLE LINE 3],
