@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BBT Proposal — ITB Tender Management System Phase I + II</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* BBT DESIGN SYSTEM */
+:root {
+  --navy:      #0d0d2e;
+  --indigo:    #2E3192;
+  --orange:    #F7941D;
+  --orange-lt: #fdf3e7;
+  --white:     #ffffff;
+  --light:     #f7f8fc;
+  --mid:       #eaecf7;
+  --text:      #111230;
+  --muted:     #5a607a;
+  --green:     #0ea871;
+  --red:       #b91c1c;
+  --red-lt:    #fef2f2;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+html,
+body {
+  width: 210mm;
+  min-height: 297mm;
+}
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  background: #fff;
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.65;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  page-break-after: always;
+  page-break-inside: avoid;
+}
+.page:last-child {
+  page-break-after: auto;
+}
+@media print {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 210mm;
+    min-height: 297mm;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+    box-shadow: none;
+  }
+  .page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
+/* ── HEADER / FOOTER ── */
+.ph {
+  background: var(--navy);
+  padding: 5mm 14mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.ph-title { font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--white); letter-spacing:.06em; line-height:1; }
+.ph-title span { color:var(--orange); }
+.ph-right { display:flex; flex-direction:column; align-items:flex-end; gap:1.5mm; flex-shrink:0; }
+.ph .logo { width:68px; }
+.ph .pnum { font-family:'DM Mono',monospace; font-size:8px; color:rgba(255,255,255,.35); letter-spacing:.1em; }
+.cb { padding:8mm 14mm 5mm; flex:1; overflow:hidden; }
+.pf {
+  background:var(--light);
+  padding:2.5mm 14mm;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid var(--mid);
+  font-size:7.5px;
+  color:var(--muted);
+  font-family:'DM Mono',monospace;
+  letter-spacing:.04em;
+  flex-shrink:0;
+}
+.pf .ref { color:var(--orange); }
+h1,h2,h3,h4 { font-family:'Bebas Neue',sans-serif; letter-spacing:.04em; }
+/* ── TYPOGRAPHY ── */
+.sec-lbl {
+  font-family:'DM Mono',monospace;
+  font-size:7.5px; font-weight:500;
+  color:var(--orange);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  margin-bottom:2px;
+}
+.sec-h {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:23px;
+  color:var(--navy);
+  letter-spacing:.04em;
+  margin-bottom:4mm;
+  line-height:1;
+}
+/* ── CALLOUTS ── */
+.callout {
+  background:var(--light);
+  border-left:3px solid var(--orange);
+  border-radius:0 5px 5px 0;
+  padding:4mm 5mm;
+  margin-bottom:5mm;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.7;
+}
+.callout strong { color:var(--navy); font-weight:600; }
+.callout-indigo {
+  background:var(--light);
+  border-left:3px solid var(--indigo);
+  border-radius:0 5px 5px 0;
+  padding:4mm 5mm;
+  margin-bottom:5mm;
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.7;
+}
+.callout-indigo strong { color:var(--navy); font-weight:600; }
+/* ── PROBLEM CARDS ── */
+.pcard {
+  background:var(--red-lt);
+  border:1px solid #fecaca;
+  border-radius:6px;
+  padding:3.5mm;
+}
+.pcard-title { font-size:9px; font-weight:600; color:var(--red); text-transform:none; letter-spacing:0; margin-bottom:2px; }
+.pcard-body { font-size:10px; color:#7f1d1d; line-height:1.55; }
+/* ── FDD TAGS ── */
+.fdd-tag { font-family:'DM Mono',monospace; font-size:6.5px; color:var(--orange); letter-spacing:.12em; text-transform:uppercase; margin-top:2mm; display:inline-block; border:1px solid rgba(247,148,29,.3); border-radius:3px; padding:0.5mm 2mm; }
+/* ── MODULE CARDS — Phase I (navy header) ── */
+.mcard { border:1px solid var(--mid); border-radius:7px; overflow:hidden; margin-bottom:3mm; }
+.mcard-hd { background:var(--navy); padding:2.5mm 3.5mm; display:flex; align-items:center; gap:3mm; }
+.mcard-num { font-family:'Bebas Neue',sans-serif; font-size:20px; color:var(--orange); line-height:1; min-width:22px; }
+.mcard-title { font-family:'Bebas Neue',sans-serif; font-size:13px; color:var(--white); letter-spacing:.04em; line-height:1.15; }
+.mcard-sub { font-family:'DM Mono',monospace; font-size:7px; color:rgba(255,255,255,.42); letter-spacing:.1em; text-transform:uppercase; margin-top:1px; }
+.mcard-body { background:var(--white); padding:3mm 3.5mm; }
+.mcard-body ul { list-style:none; }
+.mcard-body li { font-size:10px; color:var(--muted); padding:1px 0 1px 10px; position:relative; line-height:1.5; list-style:none; }
+.mcard-body li::before { content:'›'; color:var(--orange); margin-right:2mm; font-weight:600; }
+/* ── MODULE CARDS — Phase II (indigo header) ── */
+.p2card { border:1px solid var(--mid); border-radius:6px; overflow:hidden; }
+.p2card-hd { background:var(--indigo); padding:2mm 3mm; display:flex; align-items:center; gap:2mm; }
+.p2card-num { font-family:'Bebas Neue',sans-serif; font-size:16px; color:var(--orange); line-height:1; }
+.p2card-title { font-family:'Bebas Neue',sans-serif; font-size:11.5px; color:var(--white); letter-spacing:.04em; line-height:1; }
+.p2card-sub { font-family:'DM Mono',monospace; font-size:6.5px; color:rgba(255,255,255,.42); letter-spacing:.1em; text-transform:uppercase; margin-top:0.5px; }
+.p2card-body { background:var(--white); padding:2.5mm 3mm; }
+.p2card-body li { font-size:9px; color:var(--muted); margin-bottom:1mm; list-style:none; padding-left:10px; position:relative; }
+.p2card-body li::before { content:'›'; color:var(--indigo); margin-right:1.5mm; font-weight:600; }
+/* ── NOTIFICATION CARDS ── */
+.ncard { border:1px solid var(--mid); border-radius:7px; padding:3.5mm 4mm; background:var(--white); }
+.ncard-trigger { font-family:'DM Mono',monospace; font-size:7px; color:var(--orange); letter-spacing:.1em; text-transform:uppercase; margin-bottom:2px; font-weight:500; }
+.ncard-title { font-size:10px; font-weight:600; color:var(--navy); letter-spacing:0; margin-bottom:2px; line-height:1.25; }
+.ncard-body { font-size:9px; color:var(--muted); line-height:1.5; margin-bottom:3px; }
+.ncard-to { font-family:'DM Mono',monospace; font-size:7px; color:var(--indigo); letter-spacing:.05em; }
+/* ── DASHBOARD CARDS ── */
+.dcard { border:1px solid var(--mid); border-radius:6px; overflow:hidden; }
+.dcard-hd { background:var(--indigo); padding:2.5mm 3mm; display:flex; align-items:center; gap:2mm; }
+.dcard-num { font-family:'Bebas Neue',sans-serif; font-size:17px; color:var(--orange); line-height:1; }
+.dcard-title { font-family:'Bebas Neue',sans-serif; font-size:12px; color:var(--white); letter-spacing:.04em; line-height:1; }
+.dcard-sub { font-family:'DM Mono',monospace; font-size:6.5px; color:rgba(255,255,255,.42); letter-spacing:.1em; text-transform:uppercase; margin-top:0.5px; }
+.dcard-body { background:var(--white); padding:2.5mm 3mm; }
+.dcard-body li { font-size:9px; color:var(--muted); margin-bottom:1mm; list-style:none; padding-left:10px; position:relative; }
+.dcard-body li::before { content:'›'; color:var(--indigo); margin-right:1.5mm; font-weight:600; }
+/* ── STACK CARDS ── */
+.scard { border:1px solid var(--mid); border-radius:7px; padding:3.5mm; }
+.scard-lbl { font-family:'DM Mono',monospace; font-size:7px; color:var(--orange); letter-spacing:.15em; text-transform:uppercase; margin-bottom:1px; font-weight:500; }
+.scard-name { font-family:'Bebas Neue',sans-serif; font-size:16px; color:var(--navy); letter-spacing:.04em; margin-bottom:1.5mm; line-height:1; }
+.scard-body { font-size:9.5px; color:var(--muted); line-height:1.5; }
+.aws-tag { display:inline-block; font-family:'DM Mono',monospace; font-size:6.5px; letter-spacing:.1em; padding:1mm 2.5mm; border-radius:3px; background:var(--orange-lt); color:var(--orange); border:1px solid #f4c87a; margin-top:1.5mm; }
+/* ── INFRA TABLE ── */
+table.infra { width:100%; border-collapse:collapse; font-size:10px; margin-top:3mm; margin-bottom:4mm; }
+table.infra th { background:var(--indigo); color:var(--white); font-family:'DM Mono',monospace; font-size:7.5px; text-transform:uppercase; letter-spacing:.08em; padding:2.5mm 3.5mm; text-align:left; font-weight:500; }
+table.infra td { padding:2.5mm 3.5mm; border-bottom:1px solid var(--mid); vertical-align:top; }
+table.infra tr:nth-child(even) td { background:var(--light); }
+table.infra tfoot td { background:var(--navy); color:var(--white); font-weight:600; padding:2.5mm 3.5mm; font-family:'DM Mono',monospace; border:none; }
+table.infra tfoot td.val { color:var(--orange); }
+/* ── RECEIPT BOX ── */
+.receipt-box { border:1.5px solid var(--mid); border-radius:8px; overflow:hidden; margin-bottom:4mm; }
+.receipt-hd { background:var(--navy); padding:3.5mm 5mm; display:flex; justify-content:space-between; align-items:center; }
+.receipt-hd-title { font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--white); letter-spacing:.05em; }
+.receipt-hd-ref { font-family:'DM Mono',monospace; font-size:7.5px; color:rgba(255,255,255,.35); letter-spacing:.1em; }
+.receipt-box table { width:100%; border-collapse:collapse; font-size:10px; table-layout:fixed; }
+.receipt-box table th { background:var(--light); color:var(--muted); font-family:'DM Mono',monospace; font-size:7px; text-transform:uppercase; letter-spacing:.08em; padding:2mm 3.5mm; text-align:left; border-bottom:1px solid var(--mid); font-weight:500; }
+.receipt-box table td { padding:2mm 3.5mm; border-bottom:1px solid var(--mid); vertical-align:middle; word-wrap:break-word; overflow-wrap:break-word; }
+.receipt-box table tr:nth-child(even) td { background:transparent; }
+.receipt-box table tfoot td { background:var(--navy); color:var(--white); font-weight:600; padding:3.5mm; font-family:'DM Mono',monospace; font-size:11px; border:none; }
+.receipt-box table tfoot td.tv { color:var(--orange); font-family:'DM Mono',monospace; font-size:15px; text-align:right; }
+.td-sub { font-size:8.5px; color:var(--muted); margin-top:1px; line-height:1.25; font-weight:300; }
+.td-r { text-align:right; }
+/* ── SUPPORT TIERS ── */
+.support-grid { display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin-bottom:3.5mm; }
+.support-card { border:1px solid var(--mid); border-radius:7px; overflow:hidden; }
+.support-hd { background:var(--navy); padding:3mm 4mm; }
+.support-hd-title { font-family:'Bebas Neue',sans-serif; font-size:17px; color:var(--white); letter-spacing:.04em; }
+.support-hd-price { font-family:'DM Mono',monospace; font-size:9px; color:var(--orange); margin-top:0; }
+.support-body { padding:3.5mm 4mm; background:var(--white); }
+.support-body ul { list-style:none; }
+.support-body li { font-size:10px; color:var(--muted); padding:1.5px 0 1.5px 14px; position:relative; list-style:none; line-height:1.5; }
+.support-body li::before { content:'✓'; color:var(--green); margin-right:2mm; font-size:8px; }
+.support-body li.no::before { content:'–'; color:var(--muted); }
+/* ── WHY BBT CARDS ── */
+.support-compare { border:1.5px solid var(--mid); border-radius:8px; overflow:hidden; margin-bottom:2.5mm; }
+.support-compare table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:7.5px; line-height:1.25; }
+.support-compare th { background:var(--navy); color:var(--white); padding:2mm 3mm; text-align:left; }
+.support-compare th.plan { text-align:center; }
+.support-plan { font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:.05em; line-height:1; }
+.support-price { font-family:'DM Mono',monospace; font-size:6.5px; color:var(--orange); margin-top:0.6mm; letter-spacing:.04em; }
+.support-compare td { padding:0.75mm 2.5mm; border-bottom:1px solid var(--mid); color:var(--muted); vertical-align:middle; }
+.support-compare tbody tr:nth-child(even) td { background:var(--light); }
+.support-compare tbody tr:last-child td { border-bottom:0; }
+.support-feature { color:var(--navy); font-weight:600; }
+.support-cell { text-align:center; }
+.support-tick,.support-cross { display:block; font-family:'DM Mono',monospace; font-size:9px; font-weight:600; line-height:1; }
+.support-tick { color:var(--green); }
+.support-cross { color:var(--red); }
+.support-note { display:block; margin-top:0.2mm; font-size:6.2px; line-height:1.2; color:var(--muted); }
+.why-section-h { font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--navy); letter-spacing:.04em; line-height:1; margin-bottom:2mm; }
+.why-card { background:linear-gradient(180deg,var(--navy) 0%,#151542 100%); border:1px solid rgba(13,13,46,.18); border-radius:7px; padding:3mm 3.5mm; }
+.why-num { font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--orange); line-height:1; margin-bottom:1mm; }
+.why-title { font-family:'Bebas Neue',sans-serif; font-size:12px; color:var(--white); letter-spacing:.04em; margin-bottom:1.5mm; }
+.why-body { font-size:9.5px; color:rgba(255,255,255,.68); line-height:1.5; }
+/* ── NEXT STEPS ── */
+.ns-step { display:flex; gap:3mm; align-items:flex-start; margin-bottom:3mm; }
+.ns-num { font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--orange); line-height:1; flex-shrink:0; width:7mm; }
+.ns-title { font-family:'Bebas Neue',sans-serif; font-size:13px; color:var(--navy); letter-spacing:.04em; }
+.ns-body { font-size:9.5px; color:var(--muted); line-height:1.5; }
+/* ── SOURCE CODE CLAUSE ── */
+.sc-clause { background:var(--navy); border-radius:6px; padding:3.5mm 4.5mm; margin-bottom:4mm; }
+.sc-lbl { font-family:'DM Mono',monospace; font-size:7px; color:var(--orange); letter-spacing:.15em; text-transform:uppercase; margin-bottom:1.5mm; }
+.sc-clause p { font-size:10px; color:rgba(255,255,255,.8); line-height:1.6; }
+.sc-clause strong { color:var(--white); }
+/* ── SCORING ROW ── */
+.score-row { display:flex; gap:3mm; margin-top:2.5mm; }
+.score-box { flex:1; border-radius:6px; padding:2.5mm 3mm; text-align:center; }
+.score-pct { font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:.04em; }
+.score-lbl { font-family:'DM Mono',monospace; font-size:7px; letter-spacing:.1em; text-transform:uppercase; margin-top:0.5mm; }
+.score-act { font-size:8.5px; margin-top:1mm; }
+.score-green { background:#f0fdf7; border:1px solid #6ee7b7; }
+.score-green .score-pct,.score-green .score-lbl { color:var(--green); }
+.score-green .score-act { color:#065f46; }
+.score-yellow { background:#fffbeb; border:1px solid #fcd34d; }
+.score-yellow .score-pct,.score-yellow .score-lbl { color:#d97706; }
+.score-yellow .score-act { color:#92400e; }
+.score-red { background:var(--red-lt); border:1px solid #fecaca; }
+.score-red .score-pct,.score-red .score-lbl { color:var(--red); }
+.score-red .score-act { color:#7f1d1d; }
+/* ── TIMELINE ── */
+.tl-phase-hd { display:flex; align-items:center; gap:3mm; margin-bottom:2.5mm; }
+.tl-phase-title { font-family:'Bebas Neue',sans-serif; font-size:15px; letter-spacing:.04em; }
+.tl-row { display:flex; gap:2mm; margin-bottom:4mm; }
+.tl-item { flex:1; }
+.tl-week { font-family:'DM Mono',monospace; font-size:6.5px; color:var(--orange); letter-spacing:.12em; text-transform:uppercase; margin-bottom:1mm; }
+.tl-bar { height:6mm; border-radius:3px; display:flex; align-items:center; padding:0 2mm; font-family:'DM Mono',monospace; font-size:6.5px; color:var(--white); letter-spacing:.06em; text-transform:uppercase; margin-bottom:1mm; }
+.tl-p1 { background:var(--orange); }
+.tl-p2 { background:var(--indigo); }
+.tl-desc { font-size:8.5px; color:var(--muted); line-height:1.35; }
+/* ── PHASE BADGES ── */
+.phase-badge { display:inline-block; font-family:'DM Mono',monospace; font-size:7px; letter-spacing:.12em; text-transform:uppercase; padding:1.5mm 3mm; border-radius:3px; margin-bottom:2mm; }
+.p1-badge { background:var(--orange-lt); color:var(--orange); border:1px solid #f4c87a; }
+.p2-badge { background:#eef0ff; color:var(--indigo); border:1px solid #c5caee; }
+/* ── BI TAGS ── */
+.bi-tag { display:inline-block; font-family:'DM Mono',monospace; font-size:7px; padding:0.8mm 2mm; border-radius:3px; letter-spacing:.06em; margin-right:1mm; }
+.bi-o { background:var(--orange-lt); color:var(--orange); border:1px solid #f4c87a; }
+.bi-g { background:#f0fdf7; color:var(--green); border:1px solid #6ee7b7; }
+/* ── DISCLAIMER ── */
+.disclaimer { background:var(--light); border-left:3px solid var(--indigo); border-radius:5px; padding:3mm 4mm; font-size:9px; color:var(--muted); line-height:1.6; }
+.disclaimer strong { color:var(--navy); }
+/* ── GRIDS ── */
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:3mm; }
+.g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm; }
+/* ── COVER ── */
+.cover { background:var(--navy); height:297mm; display:flex; flex-direction:column; position:relative; overflow:hidden; }
+.cover-grid { position:absolute; inset:0; background-image: linear-gradient(rgba(46,49,146,.12) 1px,transparent 1px), linear-gradient(90deg,rgba(46,49,146,.12) 1px,transparent 1px); background-size:22px 22px; }
+.cover-bar { position:absolute; left:0; top:0; width:5px; height:100%; background:linear-gradient(180deg,var(--orange) 0%,var(--indigo) 65%,transparent 100%); }
+.corb { position:absolute; right:-100px; top:-100px; width:380px; height:380px; border-radius:50%; background:radial-gradient(circle,rgba(46,49,146,.4) 0%,transparent 65%); border:1px solid rgba(247,148,29,.08); }
+.corb2 { position:absolute; left:-60px; bottom:-60px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle,rgba(247,148,29,.06) 0%,transparent 65%); }
+.cbot { position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--orange),var(--indigo),var(--orange)); }
+.cover-content { position:relative; z-index:2; padding:13mm 14mm 10mm 18mm; display:flex; flex-direction:column; height:100%; }
+.cover-logo { width:130px; margin-bottom:auto; }
+.cover-title { font-family:'Bebas Neue',sans-serif; font-size:54px; line-height:1; letter-spacing:.02em; margin-bottom:5mm; }
+.cover-title .l1 { color:var(--white); display:block; }
+.cover-title .l2 { color:var(--orange); display:block; }
+.cover-title .l3 { color:var(--white); display:block; }
+.cover-hook { color:rgba(255,255,255,.55); font-size:11px; font-weight:300; margin-top:0; line-height:1.75; max-width:330px; margin-bottom:9mm; }
+.cover-meta { display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm; margin-top:0; margin-bottom:3mm; }
+.meta-box { border:1px solid rgba(255,255,255,.1); border-radius:5px; padding:4mm 5mm; background:rgba(255,255,255,.05); }
+.meta-lbl { font-family:'DM Mono',monospace; font-size:7px; color:var(--orange); letter-spacing:.15em; text-transform:uppercase; margin-bottom:3px; }
+.meta-val { font-size:11px; color:var(--white); font-weight:500; }
+.cover-conf { font-family:'DM Mono',monospace; font-size:7px; color:rgba(255,255,255,.25); letter-spacing:.08em; padding-top:4mm; border-top:1px solid rgba(255,255,255,.07); margin-top:5mm; }
+/* ── CLOSING ── */
+.closing { background:var(--navy); height:297mm; display:flex; flex-direction:column; position:relative; overflow:hidden; }
+.closing-grid { position:absolute; inset:0; background-image: linear-gradient(rgba(46,49,146,.12) 1px,transparent 1px), linear-gradient(90deg,rgba(46,49,146,.12) 1px,transparent 1px); background-size:22px 22px; }
+.closing-bar { position:absolute; left:0; top:0; width:5px; height:100%; background:linear-gradient(180deg,var(--orange) 0%,var(--indigo) 65%,transparent 100%); }
+.closing-content { position:relative; z-index:2; padding:13mm 14mm 10mm 18mm; display:flex; flex-direction:column; height:100%; }
+.closing-logo { width:120px; margin-bottom:auto; }
+.closing-headline { font-family:'Bebas Neue',sans-serif; font-size:46px; line-height:1.05; letter-spacing:.03em; margin-top:auto; margin-bottom:5mm; max-width:320px; }
+.closing-headline .l1 { color:var(--white); display:block; }
+.closing-headline .l2 { color:var(--orange); display:block; }
+.closing-headline .l3 { color:var(--white); display:block; }
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin-bottom:6mm; }
+.contact-box { border:1px solid rgba(255,255,255,.1); border-radius:6px; padding:4mm; background:rgba(255,255,255,.05); }
+.contact-lbl { font-family:'DM Mono',monospace; font-size:7px; color:var(--orange); letter-spacing:.15em; text-transform:uppercase; margin-bottom:2px; }
+.contact-val { font-size:11px; color:var(--white); }
+.sig-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8mm; margin-top:auto; padding-top:5mm; border-top:1px solid rgba(255,255,255,.08); }
+.sig-line { border-bottom:1px solid rgba(255,255,255,.18); height:9mm; margin-bottom:2mm; padding-bottom:0; }
+.sig-lbl { font-family:'DM Mono',monospace; font-size:7px; color:rgba(255,255,255,.3); letter-spacing:.08em; text-transform:uppercase; }
+
+/* Template-compatible list marker positioning */
+.mcard-body li::before,
+.p2card-body li::before,
+.dcard-body li::before,
+.support-body li::before {
+  position:absolute;
+  left:0;
+  margin-right:0;
+}
+</style>
+</head>
+<body>
+
+<!-- ════ PAGE 1 · COVER ════ -->
+<div class="page cover">
+  <div class="cover-grid"></div>
+  <div class="cover-bar"></div>
+  <div class="corb"></div>
+  <div class="corb2"></div>
+  <div class="cbot"></div>
+  <div class="cover-content">
+    <img src="bbt_logo_transparent.png" class="cover-logo" alt="Big Binary Tech">
+    <div style="margin-top:auto; margin-bottom:auto;">
+      <div style="font-family:'DM Mono',monospace; font-size:7px; color:var(--orange); letter-spacing:.18em; text-transform:uppercase; margin-bottom:3mm;">Technical Proposal · Cost Breakdown · Ref: BBT-ITB-TMS-2026-05</div>
+      <div class="cover-title">
+        <span class="l1">Tender Management</span>
+        <span class="l2">System</span>
+        <span class="l3">Phase I + Phase II</span>
+      </div>
+      <div class="cover-hook">
+        ITB runs 41 tender steps on email threads — and currently evaluates every RFP without a structured scoring system. This proposal delivers both fixes: Phase I automates the assessment and approval workflow; Phase II digitises every one of those 41 steps, enforces every approval gate, notifies every stakeholder automatically, and gives leadership real-time reporting across the entire bidding pipeline.
+      </div>
+      <div class="cover-meta">
+        <div class="meta-box"><div class="meta-lbl">Prepared For</div><div class="meta-val">IT Belt Company (ITB)</div></div>
+        <div class="meta-box"><div class="meta-lbl">Prepared By</div><div class="meta-val">Big Binary Tech</div></div>
+        <div class="meta-box"><div class="meta-lbl">Fixed Fee</div><div class="meta-val" style="font-size:9px; letter-spacing:.01em;">P1: SAR 12,300 &nbsp;·&nbsp; P2: SAR 28,350</div></div>
+        <div class="meta-box"><div class="meta-lbl">Delivery</div><div class="meta-val" style="font-size:9px; letter-spacing:.01em;">P1: 6–8 Wks + P2: 8 Wks = ~14–16 Wks Total</div></div>
+        <div class="meta-box"><div class="meta-lbl">Infrastructure</div><div class="meta-val">AWS Lightsail · ap-south-1</div></div>
+        <div class="meta-box"><div class="meta-lbl">Revision</div><div class="meta-val">R2 · May 2026</div></div>
+      </div>
+    </div>
+    <div class="cover-conf">Confidential · Prepared exclusively for IT Belt Company · Not for redistribution · BBT-ITB-TMS-2026-05</div>
+  </div>
+</div>
+
+<!-- ════ PAGE 2 · THE PROBLEM ════ -->
+<div class="page">
+  <div class="ph"><div class="ph-title">The <span>Problem</span> We Are Solving</div><div class="ph-right"><img src="bbt_logo_transparent.png" class="logo" alt="BBT"><div class="pnum">02 · 13</div></div></div>
+  <div class="cb">
+    <div class="sec-lbl">Context</div>
+    <div class="sec-h">ITB's Current Bidding Operation</div>
+    <div class="callout">
+      ITB's own FDD maps out a <strong>41-step tender lifecycle</strong> across six departments, and identifies the coordination layer as its biggest risk. That layer is email. No enforced approvals, no audit trail, no visibility. There is also no standardised scoring system — every RFP is evaluated differently depending on who is in the room. The six problems below come directly from ITB's own process documentation.
+    </div>
+    <div class="g2" style="margin-bottom:3mm;">
+      <div class="pcard">
+        <div class="pcard-title">No Structured RFP Assessment</div>
+        <div class="pcard-body">There is no standardised scoring rubric. Every tender is evaluated differently. Decisions depend on who is in the room, not on a repeatable process with recorded outputs.</div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-title">Email as the Approval System</div>
+        <div class="pcard-body">Every RFP, every evaluation, every CEO approval travels through email threads with no enforcement and no record. By the time someone acts on it, the information is already stale.</div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-title">CEO Approval Has No Gate</div>
+        <div class="pcard-body">CEO sign-off is required, but there is no system enforcing it. Delays are invisible until the submission window has already closed. At that point, the tender is gone.</div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-title">Pipeline Lives in a Spreadsheet</div>
+        <div class="pcard-body">A spreadsheet updated manually by someone who may or may not be at their desk. Leadership is always looking at yesterday's data, never today's reality.</div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-title">LG and PG: No Workflow</div>
+        <div class="pcard-body">The 1% LG and 5% PG flow between Sales, Bidding, and Finance with no digital tracking. Miss the issuance by a day and the tender is disqualified. It has happened before.</div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-title">Documents Are Scattered</div>
+        <div class="pcard-body">BOQs, vendor offers, CVs, and costing sheets scattered across SharePoint with no version control and no link to the actual tender status. Which version is final? Nobody is sure.</div>
+      </div>
+    </div>
+    <div class="callout-indigo">
+      <strong>What we build — across both phases:</strong> Phase I introduces a configurable rubric engine, structured department assessments, automated scoring, and CEO approval routing. Phase II replaces the email layer entirely with a <strong>role-gated, workflow-driven system</strong> where every one of ITB's 41 steps has a timestamp, an owner, and a recorded state. Every approval triggers an email notification. Every new RFP alerts the right people. Every missed deadline surfaces before it becomes a loss.
+    </div>
+  </div>
+  <div class="pf"><span>Big Binary Tech · bigbinarytech.com · business@bigbinarytech.com · 0316-6514166</span><span class="ref">BBT-ITB-TMS-2026-05</span></div>
+</div>
+
+<!-- ════ PAGE 3 · PHASE I SCOPE ════ -->
+<div class="page">
+  <div class="ph"><div class="ph-title">Phase I · <span>Assessment</span> Workflow</div><div class="ph-right"><img src="bbt_logo_transparent.png" class="logo" alt="BBT"><div class="pnum">03 · 13</div></div></div>
+  <div class="cb">
+    <div class="sec-lbl">Phase I · New Scope</div>
+    <div class="sec-h">Assessment, Scoring and Approval Automation</div>
+    <div class="callout" style="margin-bottom:3.5mm;">
+      Phase I is a standalone web application that digitises ITB's internal RFP evaluation process before a tender enters the full bidding pipeline. It introduces a configurable rubric engine, a structured three-department assessment workflow, automated scoring with threshold-based routing, and a notification engine that enforces SLA windows without manual follow-up. Phase II commences after Phase I acceptance.
+    </div>
+    <div class="mcard">
+      <div class="mcard-hd"><div class="mcard-num">01</div><div><div class="mcard-title">Dynamic Rubric Engine</div><div class="mcard-sub">Admin Panel · Configurable Per Tender Type · No Developer Required</div></div></div>
+      <div class="mcard-body"><ul>
+        <li>Admin configures question sets per tender type via the admin panel — no developer involvement required for updates</li>
+        <li>Each question carries a yes/no answer with an individually assigned weight (0–100 scale per question)</li>
+        <li>Rubrics can be created, updated, duplicated, or versioned on the fly as tender categories change</li>
+        <li>Department-specific question sets: Sales (6 questions), Pre-Sales (6 questions), Bidding Department (4 questions)</li>
+        <li>Score auto-calculates as answers are submitted: weighted sum of yes answers ÷ total possible weight × 100</li>
+      </ul></div>
+    </div>
+    <div class="mcard">
+      <div class="mcard-hd"><div class="mcard-num">02</div><div><div class="mcard-title">Three-Department Assessment Workflow</div><div class="mcard-sub">Bidding Initiates · Sales 1 Day · Pre-Sales 2 Days · 7-Day Total Window</div></div></div>
+      <div class="mcard-body"><ul>
+        <li>Bidding Department initiates assessment by entering tender details and publishing the record to all departments</li>
+        <li>Sales Department answers their rubric within 1 working day — system logs exact submission timestamp</li>
+        <li>Pre-Sales Department answers their rubric within 2 working days — system logs exact submission timestamp</li>
+        <li>Bidding Department reviews consolidated inputs and submits the final assessment record to the scoring engine</li>
+        <li>Score-based routing fires automatically: 70%+ auto-proceed · 55–70% CEO approval required · below 55% auto-drop</li>
+      </ul></div>
+    </div>
+    <div class="mcard">
+      <div class="mcard-hd"><div class="mcard-num">03</div><div><div class="mcard-title">SLA Enforcement + Email Engine</div><div class="mcard-sub">Timestamp Tracking · Breach Alerts · CEO Routing · Auto-Generated Emails</div></div></div>
+      <div class="mcard-body"><ul>
+        <li>System tracks timestamps from the moment a tender is assigned to each department — no manual monitoring required</li>
+        <li>Sales breach at 1 working day: automated notification dispatched to Sales rep and Sales Manager</li>
+        <li>Overall assessment breach at 2 working days: escalation alarm sent to all department heads</li>
+        <li>Score 55–70%: system auto-generates and dispatches CEO approval request email with full assessment record attached</li>
+        <li>Score below 55%: auto-drop notification sent to Bidding Department; assessment record archived with outcome logged</li>
+        <li>All emails generated from admin-configurable templates — no manual drafting required at any point</li>
+      </ul></div>
+    </div>
+    <div class="score-row">
+      <div class="score-box score-green"><div class="score-pct">70–100%</div><div class="score-lbl">Auto-Proceed</div><div class="score-act">Tender moves forward to Phase II pipeline automatically.</div></div>
+      <div class="score-box score-yellow"><div class="score-pct">55–70%</div><div class="score-lbl">CEO Approval</div><div class="score-act">System generates and sends CEO approval request email.</div></div>
+      <div class="score-box score-red"><div class="score-pct">0–55%</div><div class="score-lbl">Auto-Drop</div><div class="score-act">Tender dropped. Bidding Department notified with full record.</div></div>
+    </div>
+  </div>
+  <div class="pf"><span>Big Binary Tech · bigbinarytech.com · business@bigbinarytech.com · 0316-6514166</span><span class="ref">BBT-ITB-TMS-2026-05</span></div>
+</div>
+
+<!-- ════ PAGE 4 · PHASE II — 8 CORE MODULES ════ -->
+<div class="page">
+  <div class="ph"><div class="ph-title">Scope of <span>Build</span>: 8 Core Modules</div><div class="ph-right"><img src="bbt_logo_transparent.png" class="logo" alt="BBT"><div class="pnum">04 · 13</div></div></div>
+  <div class="cb">
+    <div class="sec-lbl">Phase II · Functional Scope</div>
+    <div class="sec-h">What Is Being Built</div>
+    <div class="g2" style="gap:2.5mm;">
+      <div class="p2card">
+        <div class="p2card-hd"><div class="p2card-num">01</div><div><div class="p2card-title">RFP Intake and Pipeline Dashboard</div></div></div>
+        <div class="p2card-body"><ul>
+          <li>Log RFPs from Etimad or direct customer with all required fields</li>
+          <li>Auto-populate: Etimad No., Tender Name, Customer, SADAD No., dates</li>
+          <li>Live pipeline board: Kanban and table view</li>
+          <li>Yearly pipeline summary with status and department filters</li>
+          <li>Email alert to Sales the moment a new RFP is logged</li>
+        </ul><div class="fdd-tag">FDD Steps 1–4</div></div>
+      </div>
+      <div class="p2card">
+        <div class="p2card-hd"><div class="p2card-num">02</div><div><div class="p2card-title">Evaluation and CEO Approval Workflow</div></div></div>
+        <div class="p2card-body"><ul>
+          <li>Sales evaluation form: costing, customer relationship, project name</li>
+          <li>Pre-Sales evaluation: requirements, checklist %, project nature</li>
+          <li>Structured recommendation auto-generated and emailed to CEO</li>
+          <li>CEO approve or reject gate with mandatory reason field</li>
+          <li>Decision email sent to all stakeholders on CEO action</li>
+        </ul><div class="fdd-tag">FDD Steps 5–10</div></div>
+      </div>
+      <div class="p2card">
+        <div class="p2card-hd"><div class="p2card-num">03</div><div><div class="p2card-title">Bid Guarantee (LG / PG) Management</div><div class="p2card-sub">FDD Steps 12–13 · 39–40</div></div></div>
+        <div class="p2card-body"><ul>
+          <li>Sales initiates 1% LG request; Finance receives email notification and issues</li>
+          <li>SADAD number logged against tender record</li>
+          <li>Post-award 5% Performance Guarantee request workflow</li>
+          <li>Finance issues PG, status tracked through full project lifecycle</li>
+          <li>Expiry alerts sent by email before deadline (7 / 3 / 1 day)</li>
+        </ul></div>
+      </div>
+      <div class="p2card">
+        <div class="p2card-hd"><div class="p2card-num">04</div><div><div class="p2card-title">Proposal Builder</div><div class="p2card-sub">FDD Steps 17–22</div></div></div>
+        <div class="p2card-body"><ul>
+          <li>Pre-Sales uploads: BOQ, vendor offers, CVs, project plan, timeline</li>
+          <li>Costing sheet with vendor cost column and Sales margin column</li>
+          <li>Full BOQ version history, capturing every update from vendor negotiation</li>
+          <li>Financial proposal locks after CEO initial margin approval</li>
+          <li>Document converter: raw input to standard ITB-approved template</li>
+        </ul></div>
+      </div>
+      <div class="p2card">
+        <div class="p2card-hd"><div class="p2card-num">05</div><div><div class="p2card-title">Etimad Submission Tracker</div><div class="p2card-sub">FDD Steps 23–28</div></div></div>
+        <div class="p2card-body"><ul>
+          <li>Log Etimad submission with attached document manifest</li>
+          <li>Acknowledgment document stored against tender record</li>
+          <li>Technical evaluation status update: Qualified or Disqualified</li>
+          <li>Financial status entry: ranked pricing order from Etimad</li>
+          <li>Financial status email broadcast to all stakeholders in one action</li>
+        </ul></div>
+      </div>
+      <div class="p2card">
+        <div class="p2card-hd"><div class="p2card-num">06</div><div><div class="p2card-title">Award and Contract Management</div><div class="p2card-sub">FDD Steps 29–42</div></div></div>
+        <div class="p2card-body"><ul>
+          <li>Win or loss status email broadcast to all departments simultaneously</li>
+          <li>Resource allocation across Sales, PMO, and Bidding</li>
+          <li>Customer discount request routed through CEO approval gate</li>
+          <li>Five-signatory GP approval chain, fully digital with timestamps</li>
+          <li>Final contract sign-off by VP logged and confirmed</li>
+        </ul></div>
+      </div>
+      <div class="p2card">
+        <div class="p2card-hd"><div class="p2card-num">07</div><div><div class="p2card-title">Document Repository and Audit Trail</div><div class="p2card-sub">All Steps · Compliance</div></div></div>
+        <div class="p2card-body"><ul>
+          <li>Centralised file store per tender, replacing the fragmented SharePoint structure</li>
+          <li>Version history on every document: uploader, timestamp, reason</li>
+          <li>Complete activity log: every action, every role, every state change</li>
+          <li>Exportable PDF audit report for compliance or management review</li>
+          <li>AWS S3-backed with pre-signed URLs for secure access</li>
+        </ul></div>
+      </div>
+      <div class="p2card">
+        <div class="p2card-hd"><div class="p2card-num">08</div><div><div class="p2card-title">Role Access, Notifications and Admin</div><div class="p2card-sub">Security · Governance</div></div></div>
+        <div class="p2card-body"><ul>
+          <li>Six role types: Bidding, Sales, Pre-Sales, Finance, PMO, CEO/VP</li>
+          <li>Each role sees only the workflow steps and data relevant to them</li>
+          <li>In-app alerts and email notifications for every pending action</li>
+          <li>Deadline warnings sent by email for submission dates and guarantee expiry</li>
+          <li>Admin panel for user management and role assignment</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="disclaimer" style="margin-top:2.5mm; font-size:8px;">
+      <strong>Not included in Phase II:</strong> Native mobile app, Etimad API integration (Etimad does not expose a public API, so manual submission stays as-is), Arabic RTL UI, and accounting system integration. All are viable Phase III additions once the core is live and stable.
+    </div>
+  </div>
+  <div class="pf"><span>Big Binary Tech · bigbinarytech.com · business@bigbinarytech.com · 0316-6514166</span><span class="ref">BBT-ITB-TMS-2026-05</span></div>
+</div>
+
+<!-- ════ PAGE 5 · PHASE II — EMAIL NOTIFICATIONS ════ -->
+<div class="page">
+  <div class="ph"><div class="ph-title">Email <span>Notifications</span>: Full Flow</div><div class="ph-right"><img src="bbt_logo_transparent.png" class="logo" alt="BBT"><div class="pnum">05 · 13</div></div></div>
+  <div class="cb">
+    <div class="sec-lbl">Phase II · Notification Architecture</div>
+    <div class="sec-h">Every Action Triggers the Right Email to the Right Person</div>
+    <div class="callout-indigo" style="margin-bottom:3.5mm;">
+      The system does not replace email communication. It <strong>automates and enforces it.</strong> Every workflow transition fires a targeted email notification. In-app approvals are mirrored to the recipient's inbox so nothing requires logging into the system to stay informed. <strong>AWS SES</strong> handles delivery at near-zero cost from a verified ITB domain address.
+    </div>
+    <div class="g2" style="gap:2.5mm;">
+      <div class="ncard">
+        <div class="ncard-trigger">Trigger: New RFP Logged</div>
+        <div class="ncard-title">New Tender Alert</div>
+        <div class="ncard-body">Fired the moment a new RFP is entered into the system. Includes tender name, Etimad number, customer, submission deadline, and SADAD number.</div>
+        <div class="ncard-to">To: Sales Team, Bidding Department</div>
+      </div>
+      <div class="ncard">
+        <div class="ncard-trigger">Trigger: Evaluation Submitted</div>
+        <div class="ncard-title">Tender Recommendation Ready</div>
+        <div class="ncard-body">Sales and Pre-Sales evaluations are complete. A structured recommendation report is emailed directly to CEO for approval action.</div>
+        <div class="ncard-to">To: CEO</div>
+      </div>
+      <div class="ncard">
+        <div class="ncard-trigger">Trigger: CEO Decision</div>
+        <div class="ncard-title">Approval or Rejection Notice</div>
+        <div class="ncard-body">CEO approves or rejects a tender. All stakeholders receive the decision instantly, including the reason field if rejected. No follow-up call needed.</div>
+        <div class="ncard-to">To: Sales, Pre-Sales, Bidding, Finance, PMO</div>
+      </div>
+      <div class="ncard">
+        <div class="ncard-trigger">Trigger: LG Request Initiated</div>
+        <div class="ncard-title">Bid Guarantee Request</div>
+        <div class="ncard-body">Sales submits a 1% LG request. Finance receives an email with the SADAD number, tender details, and deadline for issuance.</div>
+        <div class="ncard-to">To: Finance Department</div>
+      </div>
+      <div class="ncard">
+        <div class="ncard-trigger">Trigger: Technical Evaluation Result</div>
+        <div class="ncard-title">Etimad Evaluation Status</div>
+        <div class="ncard-body">Technical evaluation result logged from Etimad. All stakeholders notified of Qualified or Disqualified status before the financial phase begins.</div>
+        <div class="ncard-to">To: Sales, Pre-Sales, Bidding, CEO</div>
+      </div>
+      <div class="ncard">
+        <div class="ncard-trigger">Trigger: Financial Ranking Published</div>
+        <div class="ncard-title">Financial Status Broadcast</div>
+        <div class="ncard-body">Etimad publishes ranked financial order. System sends a single broadcast email to all stakeholders with ITB's ranking position and next required action.</div>
+        <div class="ncard-to">To: All Stakeholders</div>
+      </div>
+      <div class="ncard">
+        <div class="ncard-trigger">Trigger: Award Confirmed</div>
+        <div class="ncard-title">Win or Loss Notification</div>
+        <div class="ncard-body">Tender outcome confirmed. Win triggers resource allocation workflow. Loss triggers close-out with reason captured for pipeline reporting.</div>
+        <div class="ncard-to">To: All Departments, CEO, VP</div>
+      </div>
+      <div class="ncard">
+        <div class="ncard-trigger">Trigger: Deadline Approaching</div>
+        <div class="ncard-title">Submission and Expiry Warnings</div>
+        <div class="ncard-body">Automated warnings at 7 days, 3 days, and 1 day before submission deadlines and LG or PG expiry dates. Sent without manual intervention.</div>
+        <div class="ncard-to">To: Responsible Role Owner</div>
+      </div>
+    </div>
+    <div class="disclaimer" style="margin-top:3mm; font-size:8px;">
+      All emails sent via <strong>AWS SES</strong> from a verified ITB domain address. Email templates are branded and include direct action links where applicable (e.g. approve, view tender, download document). No external marketing platform is used.
+    </div>
+  </div>
+  <div class="pf"><span>Big Binary Tech · bigbinarytech.com · business@bigbinarytech.com · 0316-6514166</span><span class="ref">BBT-ITB-TMS-2026-05</span></div>
+</div>
+
+<!-- ════ PAGE 6 · PHASE II — ROLE DASHBOARDS ════ -->
+<div class="page">
+  <div class="ph"><div class="ph-title">Phase II · Role-Specific <span>Dashboards</span></div><div class="ph-right"><img src="bbt_logo_transparent.png" class="logo" alt="BBT"><div class="pnum">06 · 13</div></div></div>
+  <div class="cb">
+    <div class="sec-lbl">Phase II · Dashboard Architecture</div>
+    <div class="sec-h">Every Role Gets Its Own Operational View</div>
+    <div class="callout-indigo" style="margin-bottom:3.5mm;">
+      Each user logs in and sees a dashboard built around their job — not a generic screen with everything hidden behind permissions. There are <strong>six role-specific dashboards</strong> plus a dedicated C-Level reporting suite. Every dashboard pulls live data from the same PostgreSQL database and updates in real time.
+    </div>
+    <div class="g2" style="gap:2.5mm;">
+      <div class="dcard">
+        <div class="dcard-hd"><div class="dcard-num">01</div><div><div class="dcard-title">Bidding Dashboard</div><div class="dcard-sub">Role: Bidding Department</div></div></div>
+        <div class="dcard-body"><ul>
+          <li>All active tenders with current workflow step highlighted</li>
+          <li>Submission deadlines sorted by urgency (nearest first)</li>
+          <li>Documents pending upload or conversion</li>
+          <li>LG and PG status per tender with expiry indicators</li>
+          <li>Etimad submission log with acknowledgment status</li>
+        </ul></div>
+      </div>
+      <div class="dcard">
+        <div class="dcard-hd"><div class="dcard-num">02</div><div><div class="dcard-title">Sales Dashboard</div><div class="dcard-sub">Role: Sales Team</div></div></div>
+        <div class="dcard-body"><ul>
+          <li>New RFPs awaiting Sales evaluation</li>
+          <li>Tenders pending margin setting on costing sheet</li>
+          <li>Customer discount requests awaiting escalation</li>
+          <li>Won tenders requiring resource allocation</li>
+          <li>Pipeline value by stage (pre-submission, submitted, awarded)</li>
+        </ul></div>
+      </div>
+      <div class="dcard">
+        <div class="dcard-hd"><div class="dcard-num">03</div><div><div class="dcard-title">Pre-Sales Dashboard</div><div class="dcard-sub">Role: Pre-Sales Department</div></div></div>
+        <div class="dcard-body"><ul>
+          <li>Tenders assigned for technical evaluation</li>
+          <li>Proposal documents pending upload (BOQ, CVs, plan)</li>
+          <li>Vendor offer status per tender</li>
+          <li>Costing sheet requests from Sales</li>
+          <li>Technical qualification results from Etimad</li>
+        </ul></div>
+      </div>
+      <div class="dcard">
+        <div class="dcard-hd"><div class="dcard-num">04</div><div><div class="dcard-title">Finance Dashboard</div><div class="dcard-sub">Role: Finance Department</div></div></div>
+        <div class="dcard-body"><ul>
+          <li>Pending LG issuance requests with SADAD numbers</li>
+          <li>Pending PG issuance requests post-award</li>
+          <li>Active guarantees with expiry countdown</li>
+          <li>GP sign-off requests awaiting Finance signature</li>
+          <li>Contract payment milestones per awarded project</li>
+        </ul></div>
+      </div>
+      <div class="dcard">
+        <div class="dcard-hd"><div class="dcard-num">05</div><div><div class="dcard-title">PMO / Admin Dashboard</div><div class="dcard-sub">Role: PMO and Administration</div></div></div>
+        <div class="dcard-body"><ul>
+          <li>Resource allocation status across active awarded projects</li>
+          <li>WBS update requests from Bidding</li>
+          <li>Contract sign-off tracking by VP</li>
+          <li>Compliance checklist status per project</li>
+          <li>User activity log and audit trail access</li>
+        </ul></div>
+      </div>
+      <div class="dcard">
+        <div class="dcard-hd"><div class="dcard-num">06</div><div><div class="dcard-title">CEO / VP Dashboard</div><div class="dcard-sub">Role: Executive</div></div></div>
+        <div class="dcard-body"><ul>
+          <li>Tenders awaiting CEO approval decision (single action view)</li>
+          <li>Customer discount requests requiring CEO sign-off</li>
+          <li>GP approval chain status across all active tenders</li>
+          <li>Contracts pending VP signature</li>
+          <li>Live pipeline summary: value by stage, win rate this quarter</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>Big Binary Tech · bigbinarytech.com · business@bigbinarytech.com · 0316-6514166</span><span class="ref">BBT-ITB-TMS-2026-05</span></div>
+</div>
+
+<!-- ════ PAGE 7 · PHASE II — POWER BI REPORTS ════ -->
+<div class="page">
+  <div class="ph"><div class="ph-title"><span>Power BI</span> Reporting Suite</div><div class="ph-right"><img src="bbt_logo_transparent.png" class="logo" alt="BBT"><div class="pnum">07 · 13</div></div></div>
+  <div class="cb">
+    <div class="sec-lbl">Phase II · Executive Reporting</div>
+    <div class="sec-h">Power BI Reports Built on Etimad Tender Enums</div>
+    <div class="callout-indigo" style="margin-bottom:4mm;">
+      The reporting suite connects directly to the PostgreSQL database and surfaces <strong>live Power BI reports</strong> embedded inside the application. Every report includes an <strong>Open in Excel</strong> button that exports the underlying dataset to a formatted Excel file with one click. Reports are also shareable as links with configurable access. The Etimad tender status taxonomy used throughout is based on the official <strong>Saudi Government Tenders and Procurement Law</strong> classification system.
+    </div>
+    <div class="receipt-box" style="margin-bottom:4mm;">
+      <div class="receipt-hd"><div class="receipt-hd-title">Included Reports — 7 Power BI Dashboards</div><div class="receipt-hd-ref">Phase II · Reporting Suite</div></div>
+      <table>
+        <thead><tr><th style="width:28%">Report Name</th><th style="width:54%">Key Metrics</th><th style="width:18%">Export</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Pipeline Overview</strong></td><td>Total tenders by stage, value in pipeline, conversion rate from RFP to submission</td><td><span class="bi-tag bi-o">Power BI</span><span class="bi-tag bi-g">Excel</span></td></tr>
+          <tr><td><strong>Win / Loss Analysis</strong></td><td>Won vs lost tenders by sector, customer, tender type, and department. Win rate by quarter.</td><td><span class="bi-tag bi-o">Power BI</span><span class="bi-tag bi-g">Excel</span></td></tr>
+          <tr><td><strong>Missed Deadlines</strong></td><td>Tenders where submission deadline passed without submission. Root cause by workflow step.</td><td><span class="bi-tag bi-o">Power BI</span><span class="bi-tag bi-g">Excel</span></td></tr>
+          <tr><td><strong>Approval Cycle Times</strong></td><td>Average time from RFP logged to CEO approval. Bottleneck identification per workflow step.</td><td><span class="bi-tag bi-o">Power BI</span><span class="bi-tag bi-g">Excel</span></td></tr>
+          <tr><td><strong>Financial Performance</strong></td><td>Total bid value submitted, awarded value, GP margin by tender and sector. LG and PG issuance costs.</td><td><span class="bi-tag bi-o">Power BI</span><span class="bi-tag bi-g">Excel</span></td></tr>
+          <tr><td><strong>Department Workload</strong></td><td>Tenders assigned per role, average time on task, pending actions by department.</td><td><span class="bi-tag bi-o">Power BI</span><span class="bi-tag bi-g">Excel</span></td></tr>
+          <tr><td><strong>LG / PG Tracker</strong></td><td>Active guarantees, expiry dates, total value at risk, issuance turnaround time.</td><td><span class="bi-tag bi-o">Power BI</span><span class="bi-tag bi-g">Excel</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sec-lbl" style="margin-bottom:1mm;">Etimad Tender Status Enums (Saudi GTPL)</div>
+    <div class="callout-indigo" style="font-size:9.5px; margin-bottom:3.5mm;">
+      The following status enums are aligned with the Saudi Government Tenders and Procurement Law as implemented on the Etimad platform. All reports are built using these as the canonical classification taxonomy so ITB's internal data stays consistent with the national standard: <strong style="color:var(--text);">Announced · Under Evaluation · Technically Qualified · Technically Disqualified · Financially Ranked · Awarded · Contract Issued · Cancelled · Expired · Closed Without Award · Under Clarification · Direct Purchase · Restricted Tender · Open Tender · Pre-Qualification.</strong>
+    </div>
+    <div class="disclaimer" style="font-size:8.5px;">
+      <strong>Power BI Licence Note:</strong> Power BI Embedded requires a Power BI Pro licence per report consumer (approx. SAR 75/user/month) or Power BI Premium Per User (approx. SAR 340/user/month for unlimited distribution). For C-Level users only (2–4 people), Power BI Pro is cost-effective. Excel export works natively via Power BI's built-in feature without additional licence cost. ITB manages licence procurement directly with Microsoft.
+    </div>
+  </div>
+  <div class="pf"><span>Big Binary Tech · bigbinarytech.com · business@bigbinarytech.com · 0316-6514166</span><span class="ref">BBT-ITB-TMS-2026-05</span></div>
+</div>
+
+<!-- ════ PAGE 8 · TECHNOLOGY STACK + INFRASTRUCTURE ════ -->
+<div class="page">
+  <div class="ph"><div class="ph-title">Technology <span>Stack</span> and Infrastructure</div><div class="ph-right"><img src="bbt_logo_transparent.png" class="logo" alt="BBT"><div class="pnum">08 · 13</div></div></div>
+  <div class="cb">
+    <div class="sec-lbl">Stack</div>
+    <div class="sec-h">Built on Proven, Maintainable Technology</div>
+    <div class="g3" style="margin-bottom:3mm; gap:2.5mm;">
+      <div class="scard">
+        <div class="scard-lbl">Frontend</div>
+        <div class="scard-name">Next.js (React)</div>
+        <div class="scard-body">Role-gated. Each user sees only what is relevant to their job. Responsive on desktop and tablet. Built for people who use it every day, not for a product demo.</div>
+      </div>
+      <div class="scard">
+        <div class="scard-lbl">Backend</div>
+        <div class="scard-name">Node.js + Express</div>
+        <div class="scard-body">JWT auth, role-based access, clean REST endpoints. Modular by design, so when ITB needs Phase III features, we extend rather than rebuild.</div>
+      </div>
+      <div class="scard">
+        <div class="scard-lbl">Database</div>
+        <div class="scard-name">PostgreSQL</div>
+        <div class="scard-body">Approval chains, document versioning, multi-role state tracking. All of this lives naturally in a relational schema. PostgreSQL is the right tool.</div>
+      </div>
+      <div class="scard">
+        <div class="scard-lbl">File Storage</div>
+        <div class="scard-name">AWS S3</div>
+        <div class="scard-body">Every uploaded file stored in a versioned S3 bucket with pre-signed access URLs. ITB owns the bucket. ITB owns the data. Always.</div>
+        <div class="aws-tag">AWS · ITB Partner Ecosystem</div>
+      </div>
+      <div class="scard">
+        <div class="scard-lbl">Email Engine</div>
+        <div class="scard-name">AWS SES</div>
+        <div class="scard-body">Automated email for approvals, deadline warnings, and status updates. This is what replaces the manual email threads. Same channel, actually enforced.</div>
+        <div class="aws-tag">AWS · ITB Partner Ecosystem</div>
+      </div>
+      <div class="scard">
+        <div class="scard-lbl">Hosting</div>
+        <div class="scard-name">AWS Lightsail</div>
+        <div class="scard-body">Flat-rate billing, no surprise spikes. ITB already works with AWS. This is not a new vendor relationship — it is using infrastructure ITB's team already trusts.</div>
+        <div class="aws-tag">AWS · ITB Partner Ecosystem</div>
+      </div>
+    </div>
+    <div class="sec-lbl">Infrastructure</div>
+    <div class="sec-h" style="font-size:18px;">AWS Lightsail · ap-south-1 Region</div>
+    <table class="infra">
+      <thead><tr><th style="width:22%">Service</th><th style="width:32%">Specification</th><th style="width:28%">Role</th><th style="width:18%; text-align:right;">Monthly (SAR ~)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Lightsail Instance</strong></td><td>2 vCPU · 2 GB RAM · 60 GB SSD</td><td>Node.js API server</td><td style="text-align:right;">37</td></tr>
+        <tr><td><strong>Lightsail Managed DB</strong></td><td>PostgreSQL 15 · 1 GB · 40 GB</td><td>All application data</td><td style="text-align:right;">56</td></tr>
+        <tr><td><strong>AWS S3</strong></td><td>50 GB · Standard tier</td><td>Document file storage</td><td style="text-align:right;">8</td></tr>
+        <tr><td><strong>AWS SES</strong></td><td>Up to 10,000 emails/month</td><td>Notification engine</td><td style="text-align:right;">4</td></tr>
+        <tr><td><strong>Daily Snapshots</strong></td><td>7-day retention · automated</td><td>Disaster recovery</td><td style="text-align:right;">11</td></tr>
+        <tr><td><strong>SSL Certificate</strong></td><td>AWS ACM · HTTPS enforced</td><td>Security</td><td style="text-align:right;">0</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3"><strong>Total Monthly Infrastructure (billed directly to ITB)</strong></td><td class="val">~SAR 116</td></tr></tfoot>
+    </table>
+  </div>
+  <div class="pf"><span>Big Binary Tech · bigbinarytech.com · business@bigbinarytech.com · 0316-6514166</span><span class="ref">BBT-ITB-TMS-2026-05</span></div>
+</div>
+
+<!-- ════ PAGE 9 · TIMELINE ════ -->
+<div class="page">
+  <div class="ph"><div class="ph-title">Delivery <span>Timeline</span></div><div class="ph-right"><img src="bbt_logo_transparent.png" class="logo" alt="BBT"><div class="pnum">09 · 13</div></div></div>
+  <div class="cb">
+    <div class="sec-lbl">Phased Delivery Plan</div>
+    <div class="sec-h">Sequential Execution — Phase I Unlocks Phase II</div>
+
+    <div style="margin-bottom:4mm;">
+      <div class="tl-phase-hd"><span class="phase-badge p1-badge">Phase I</span><span class="tl-phase-title" style="color:var(--orange);">RFP Assessment Workflow — 6 to 8 Weeks</span></div>
+      <div class="tl-row">
+        <div class="tl-item"><div class="tl-week">Weeks 1–2</div><div class="tl-bar tl-p1">Discovery + Admin Panel</div><div class="tl-desc">Requirements workshop, database schema, admin panel for rubric management and user role configuration.</div></div>
+        <div class="tl-item"><div class="tl-week">Weeks 3–4</div><div class="tl-bar tl-p1">Assessment Workflow</div><div class="tl-desc">Three-department assessment forms, scoring engine, threshold routing logic (auto-proceed / CEO / drop).</div></div>
+        <div class="tl-item"><div class="tl-week">Weeks 5–6</div><div class="tl-bar tl-p1">SLA + Email Engine</div><div class="tl-desc">SLA timestamp tracking, breach notifications, escalation alarms, CEO approval email generation.</div></div>
+        <div class="tl-item"><div class="tl-week">Weeks 7–8</div><div class="tl-bar tl-p1">QA, UAT + Go-Live</div><div class="tl-desc">Full QA cycle, UAT with ITB team, production deployment on AWS Lightsail, handover session.</div></div>
+      </div>
+    </div>
+
+    <div style="height:3mm; border-left:2px dashed var(--mid); margin-left:4mm; margin-bottom:3.5mm;"></div>
+
+    <div>
+      <div class="tl-phase-hd"><span class="phase-badge p2-badge">Phase II</span><span class="tl-phase-title" style="color:var(--indigo);">CRM Bidding Management System — 8 Weeks</span></div>
+      <div style="font-family:'DM Mono',monospace; font-size:7px; color:var(--muted); margin-bottom:2.5mm; letter-spacing:.06em;">Commences following Phase I acceptance and sign-off. Phase II contract confirmed during Phase I delivery.</div>
+      <div class="tl-row">
+        <div class="tl-item"><div class="tl-week">Week 1</div><div class="tl-bar tl-p2">Architecture + Auth</div><div class="tl-desc">System design, JWT auth, six role types, core database schema, CI/CD pipeline.</div></div>
+        <div class="tl-item"><div class="tl-week">Weeks 2–3</div><div class="tl-bar tl-p2">Modules 01–03</div><div class="tl-desc">RFP intake, pipeline board, Sales and CEO approval workflow, LG/PG guarantee flow.</div></div>
+        <div class="tl-item"><div class="tl-week">Weeks 4–5</div><div class="tl-bar tl-p2">Modules 04–06</div><div class="tl-desc">Proposal Builder, BOQ versioning, Etimad Submission Tracker, Award and contract management.</div></div>
+        <div class="tl-item"><div class="tl-week">Week 6</div><div class="tl-bar tl-p2">Modules 07–08 + Dashboards</div><div class="tl-desc">Document repository, audit trail, admin panel, six role-specific dashboards, in-app notifications.</div></div>
+        <div class="tl-item"><div class="tl-week">Week 7</div><div class="tl-bar tl-p2">Power BI Suite</div><div class="tl-desc">Seven Power BI reports embedded, Excel export, Etimad enum taxonomy applied.</div></div>
+        <div class="tl-item"><div class="tl-week">Week 8</div><div class="tl-bar tl-p2">QA, UAT + Handover</div><div class="tl-desc">Full QA, UAT with all six departments, production deployment, role training, documentation.</div></div>
+      </div>
+    </div>
+
+    <div class="disclaimer" style="font-size:8px; margin-top:2mm;">
+      Timeline assumes timely stakeholder access for UAT sessions at Week 4 and Week 8 for Phase I, and at Week 4 and Week 8 for Phase II. Total combined delivery: approximately 14–16 weeks from Phase I kickoff to Phase II go-live. Delays in client-side approvals or scope changes are handled through a formal change request process.
+    </div>
+  </div>
+  <div class="pf"><span>Big Binary Tech · bigbinarytech.com · business@bigbinarytech.com · 0316-6514166</span><span class="ref">BBT-ITB-TMS-2026-05</span></div>
+</div>
+
+<!-- ════ PAGE 10 · COMMERCIALS — PHASE I ════ -->
+<div class="page">
+  <div class="ph"><div class="ph-title">Commercial <span>Terms</span> — Phase I</div><div class="ph-right"><img src="bbt_logo_transparent.png" class="logo" alt="BBT"><div class="pnum">10 · 13</div></div></div>
+  <div class="cb">
+    <div class="sec-lbl">Phase I Investment</div>
+    <div class="sec-h">RFP Assessment Workflow System</div>
+    <div class="callout" style="margin-bottom:4mm;">
+      Phase I is a fixed-price engagement. All three modules — the dynamic rubric engine, the three-department assessment workflow, and the SLA enforcement and email engine — are included in the single fee below. Payment is milestone-based: ITB pays only when working software is delivered and accepted at each checkpoint.
+    </div>
+    <span class="phase-badge p1-badge">Phase I · BBT-ITB-TMS-2026-05-P1</span>
+    <div class="receipt-box" style="margin-bottom:4mm;">
+      <div class="receipt-hd"><div class="receipt-hd-title">Project Fee Receipt · Phase I</div><div class="receipt-hd-ref">Fixed Price · SAR 12,300</div></div>
+      <table>
+        <thead><tr><th style="width:48%">Deliverable</th><th style="width:20%">Hours</th><th style="width:16%">Rate (SAR)</th><th style="width:16%">Value (SAR)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Dynamic Rubric Engine</strong><div class="td-sub">Admin panel, question builder, yes/no weightage system, per-tender-type configuration, versioning</div></td>
+            <td>44</td><td>75</td><td style="color:var(--orange); font-weight:600;">3,300</td>
+          </tr>
+          <tr>
+            <td><strong>Three-Department Assessment Workflow</strong><div class="td-sub">Sales, Pre-Sales, and Bidding forms; submission logging; scoring engine; threshold-based routing</div></td>
+            <td>52</td><td>75</td><td style="color:var(--orange); font-weight:600;">3,900</td>
+          </tr>
+          <tr>
+            <td><strong>SLA Enforcement + Email Engine</strong><div class="td-sub">Timestamp tracking, breach notifications, escalation alarms, CEO approval email generation, admin-configurable templates</div></td>
+            <td>40</td><td>75</td><td style="color:var(--orange); font-weight:600;">3,000</td>
+          </tr>
+          <tr>
+            <td><strong>AWS Infrastructure Setup + QA + UAT + Handover</strong><div class="td-sub">Lightsail deployment, full QA cycle, UAT support with ITB team, user documentation</div></td>
+            <td>28</td><td>75</td><td style="color:var(--orange); font-weight:600;">2,100</td>
+          </tr>
+        </tbody>
+        <tfoot><tr><td><strong>Total · Phase I Fixed Price</strong></td><td>164 hrs</td><td>SAR 75/hr</td><td class="tv">SAR 12,300</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="disclaimer" style="margin-bottom:3mm; font-size:8.5px;">
+      <strong>Payment terms — Phase I:</strong> 40% (SAR 4,920) on project kickoff · 40% (SAR 4,920) at Week 4 UAT checkpoint · 20% (SAR 2,460) on production go-live sign-off. ITB pays only when working software is delivered and accepted at each milestone.
+    </div>
+    <div class="callout-indigo" style="font-size:9.5px;">
+      <strong>Phase I is invoiced and managed independently of Phase II.</strong> Phase II contract is confirmed and signed during the Phase I delivery cycle so there is no gap between the two phases at go-live.
+    </div>
+  </div>
+  <div class="pf"><span>Big Binary Tech · bigbinarytech.com · business@bigbinarytech.com · 0316-6514166</span><span class="ref">BBT-ITB-TMS-2026-05</span></div>
+</div>
+
+<!-- ════ PAGE 11 · COMMERCIALS — PHASE II ════ -->
+<div class="page">
+  <div class="ph"><div class="ph-title">Commercial <span>Terms</span> — Phase II</div><div class="ph-right"><img src="bbt_logo_transparent.png" class="logo" alt="BBT"><div class="pnum">11 · 13</div></div></div>
+  <div class="cb">
+    <div class="sec-lbl">Phase II Investment</div>
+    <div class="sec-h">CRM Bidding Management System</div>
+    <span class="phase-badge p2-badge">Phase II · BBT-ITB-TMS-2026-05-P2</span>
+    <div class="receipt-box" style="margin-bottom:3mm;">
+      <div class="receipt-hd"><div class="receipt-hd-title">Project Fee Receipt · Phase II</div><div class="receipt-hd-ref">Fixed Price · SAR 28,350</div></div>
+      <table>
+        <thead><tr><th style="width:57%">Deliverable</th><th style="width:10%">Hours</th><th style="width:13%">Rate (SAR)</th><th style="width:20%">Value (SAR)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>UI/UX Design and Component Library</strong><div class="td-sub">Wireframes, role flow mapping, responsive layouts, shared component system</div></td><td>42</td><td>75</td><td style="color:var(--orange); font-weight:600;">3,150</td></tr>
+          <tr><td><strong>Module 01: RFP Intake and Pipeline</strong><div class="td-sub">Frontend, API, DB schema, role-gated views, new RFP email trigger</div></td><td>30</td><td>75</td><td style="color:var(--orange); font-weight:600;">2,250</td></tr>
+          <tr><td><strong>Module 02: Evaluation and CEO Approval</strong><div class="td-sub">Multi-step forms, approval chain logic, SES email on every transition</div></td><td>38</td><td>75</td><td style="color:var(--orange); font-weight:600;">2,850</td></tr>
+          <tr><td><strong>Module 03: LG / PG Guarantee Workflow</strong><div class="td-sub">Finance request, issuance, expiry tracking, alerts at 7 / 3 / 1 day</div></td><td>22</td><td>75</td><td style="color:var(--orange); font-weight:600;">1,650</td></tr>
+          <tr><td><strong>Module 04: Proposal Builder</strong><div class="td-sub">File uploader, BOQ versioning, margin gate, template converter</div></td><td>40</td><td>75</td><td style="color:var(--orange); font-weight:600;">3,000</td></tr>
+          <tr><td><strong>Module 05: Etimad Submission Tracker</strong><div class="td-sub">Submission logging, technical and financial status, broadcast email</div></td><td>20</td><td>75</td><td style="color:var(--orange); font-weight:600;">1,500</td></tr>
+          <tr><td><strong>Module 06: Award and Contract Management</strong><div class="td-sub">Win/loss flow, five-signatory GP chain, VP contract sign-off</div></td><td>30</td><td>75</td><td style="color:var(--orange); font-weight:600;">2,250</td></tr>
+          <tr><td><strong>Module 07: Document Repository and Audit Trail</strong><div class="td-sub">S3 file store, version history, PDF audit report export</div></td><td>26</td><td>75</td><td style="color:var(--orange); font-weight:600;">1,950</td></tr>
+          <tr><td><strong>Module 08: Role Access, Notifications and Admin</strong><div class="td-sub">Six role types, in-app and email alerts, deadline engine, admin panel</div></td><td>20</td><td>75</td><td style="color:var(--orange); font-weight:600;">1,500</td></tr>
+          <tr><td><strong>Six Role-Specific Dashboards</strong><div class="td-sub">Bidding, Sales, Pre-Sales, Finance, PMO/Admin, CEO/VP — live data views per role</div></td><td>28</td><td>75</td><td style="color:var(--orange); font-weight:600;">2,100</td></tr>
+          <tr><td><strong>Seven Power BI Reports + Excel Export</strong><div class="td-sub">Pipeline, Win/Loss, Missed Deadlines, Cycle Times, Financial, Workload, LG/PG — Etimad enum taxonomy</div></td><td>28</td><td>75</td><td style="color:var(--orange); font-weight:600;">2,100</td></tr>
+          <tr><td><strong>AWS Infrastructure Setup</strong><div class="td-sub">Lightsail, S3, SES, SSL, CI/CD pipeline</div></td><td>16</td><td>75</td><td style="color:var(--orange); font-weight:600;">1,200</td></tr>
+          <tr><td><strong>QA, Testing and UAT Support</strong><div class="td-sub">Module testing, integration testing, UAT sessions at Weeks 4, 12, and 20</div></td><td>32</td><td>75</td><td style="color:var(--orange); font-weight:600;">2,400</td></tr>
+          <tr><td><strong>Training and Handover Documentation</strong><div class="td-sub">Role-specific training, user manual, admin guide, 30-day support</div></td><td>6</td><td>75</td><td style="color:var(--orange); font-weight:600;">450</td></tr>
+        </tbody>
+        <tfoot><tr><td><strong>Total · Phase II Fixed Price</strong></td><td>378 hrs</td><td>SAR 75/hr</td><td class="tv">SAR 28,350</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="disclaimer" style="font-size:8px;">
+      <strong>Payment terms — Phase II:</strong> 40% (SAR 11,340) on project kickoff · 40% (SAR 11,340) at Week 12 UAT checkpoint · 20% (SAR 5,670) on production go-live sign-off. ITB pays only when working software is delivered and accepted at each milestone. That is the arrangement and we are comfortable with it.
+    </div>
+  </div>
+  <div class="pf"><span>Big Binary Tech · bigbinarytech.com · business@bigbinarytech.com · 0316-6514166</span><span class="ref">BBT-ITB-TMS-2026-05</span></div>
+</div>
+
+<!-- ════ PAGE 12 · MAINTENANCE + TCO + SOURCE CODE + WHY BBT + NEXT STEPS ════ -->
+<div class="page">
+  <div class="ph"><div class="ph-title">Support · <span>Ownership</span> · Next Steps</div><div class="ph-right"><img src="bbt_logo_transparent.png" class="logo" alt="BBT"><div class="pnum">12 · 13</div></div></div>
+  <div class="cb">
+    <div class="sec-lbl">Post-Launch Support</div>
+    <div class="sec-h" style="font-size:19px; margin-bottom:2.5mm;">After Go-Live</div>
+    <div class="callout" style="font-size:9.5px; margin-bottom:2.5mm;">The first 30 days after each phase go-live are covered by the project fee. From Month 2, ITB picks a support tier. Both include infrastructure monitoring and security patches. Annual commitment on either tier receives a 10% reduction.</div>
+    <div class="support-compare">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:44%;">Support Coverage</th>
+            <th class="plan" style="width:28%;"><div class="support-plan">Standard</div><div class="support-price">SAR 1,200 / month</div></th>
+            <th class="plan" style="width:28%;"><div class="support-plan">Premium</div><div class="support-price">SAR 2,500 / month</div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="support-feature">Critical bug fixes and error resolution</td><td class="support-cell"><span class="support-tick">&#10003;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+          <tr><td class="support-feature">AWS infrastructure uptime monitoring</td><td class="support-cell"><span class="support-tick">&#10003;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+          <tr><td class="support-feature">Monthly database backup verification</td><td class="support-cell"><span class="support-tick">&#10003;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+          <tr><td class="support-feature">Security patch application</td><td class="support-cell"><span class="support-tick">&#10003;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+          <tr><td class="support-feature">Response SLA on reported issues</td><td class="support-cell"><span class="support-tick">&#10003;</span><span class="support-note">48-hour SLA</span></td><td class="support-cell"><span class="support-tick">&#10003;</span><span class="support-note">8-hour business-hours SLA</span></td></tr>
+          <tr><td class="support-feature">Included implementation hours</td><td class="support-cell"><span class="support-tick">&#10003;</span><span class="support-note">Up to 4 UI adjustment hrs/month</span></td><td class="support-cell"><span class="support-tick">&#10003;</span><span class="support-note">Up to 12 dev hrs/month</span></td></tr>
+          <tr><td class="support-feature">Minor feature additions and workflow changes</td><td class="support-cell"><span class="support-cross">&#10005;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+          <tr><td class="support-feature">Performance optimisation and query tuning</td><td class="support-cell"><span class="support-cross">&#10005;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+          <tr><td class="support-feature">Quarterly review call with BBT technical lead</td><td class="support-cell"><span class="support-cross">&#10005;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+          <tr><td class="support-feature">Priority access to Phase III features</td><td class="support-cell"><span class="support-cross">&#10005;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+          <tr><td class="support-feature">Custom reporting and data export work</td><td class="support-cell"><span class="support-cross">&#10005;</span></td><td class="support-cell"><span class="support-tick">&#10003;</span></td></tr>
+          <tr><td class="support-feature">New module builds</td><td class="support-cell"><span class="support-cross">&#10005;</span><span class="support-note">Quoted separately</span></td><td class="support-cell"><span class="support-cross">&#10005;</span><span class="support-note">Quoted separately</span></td></tr>
+          <tr><td class="support-feature">Annual commitment reduction</td><td class="support-cell"><span class="support-tick">&#10003;</span><span class="support-note">10% reduction</span></td><td class="support-cell"><span class="support-tick">&#10003;</span><span class="support-note">10% reduction</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sc-clause" style="margin-bottom:3mm;">
+      <div class="sc-lbl">Source Code Ownership — Applies to Phase I and Phase II</div>
+      <p>Upon receipt of full payment for each respective phase, <strong>IT Belt Company receives complete and unrestricted ownership of all source code, database schemas, configuration files, and documentation</strong> produced by Big Binary Tech under this engagement. BBT retains no licence rights, usage rights, or claims over the delivered codebase. ITB may freely host, modify, distribute, or extend the software without further obligation to BBT.</p>
+    </div>
+
+    <div class="sec-lbl">Why Big Binary Tech</div>
+    <div class="why-section-h">A delivery partner with ownership built in</div>
+    <div class="g2" style="gap:2mm; margin-bottom:3mm;">
+      <div class="why-card"><div class="why-num">01</div><div class="why-title">GCC Enterprise Delivery</div><div class="why-body">BBT has built and deployed workflow platforms and ERP systems for enterprise clients across the Gulf. We understand the compliance context and stakeholder expectations of Saudi enterprise engagements.</div></div>
+      <div class="why-card"><div class="why-num">02</div><div class="why-title">Fixed Price, Fixed Scope</div><div class="why-body">Both phases are fixed-fee. No hourly billing surprises, no scope creep invoices without prior approval. Change requests go through a transparent formal process.</div></div>
+      <div class="why-card"><div class="why-num">03</div><div class="why-title">No Black-Box Handoff</div><div class="why-body">Full source code, documentation, and structured handover. ITB's team can maintain and extend the platform without depending on BBT for every change post-delivery.</div></div>
+      <div class="why-card"><div class="why-num">04</div><div class="why-title">The ROI Is Already in ITB's Risk Register</div><div class="why-body">ITB's own documentation names this as their primary operational risk. One missed tender, one lost LG, one deadline that slipped through an email thread: the cost exceeds this entire system.</div></div>
+    </div>
+
+    <div class="sec-lbl">Next Steps</div>
+    <div style="display:flex; gap:3mm;">
+      <div class="ns-step" style="margin-bottom:0; flex:1;"><div class="ns-num">01</div><div><div class="ns-title">Review and Confirm Phase I</div><div class="ns-body">ITB reviews this proposal and confirms Phase I scope, price, and timeline. Adjustments addressed before contract signature.</div></div></div>
+      <div class="ns-step" style="margin-bottom:0; flex:1;"><div class="ns-num">02</div><div><div class="ns-title">Sign and Initiate Kickoff</div><div class="ns-body">Phase I contract signed, 40% deposit received. BBT schedules kickoff session within 3 business days of deposit receipt.</div></div></div>
+      <div class="ns-step" style="margin-bottom:0; flex:1;"><div class="ns-num">03</div><div><div class="ns-title">Phase II Contract During Phase I</div><div class="ns-body">Phase II scope and commercials confirmed and signed during Phase I delivery — no gap between the two delivery cycles.</div></div></div>
+    </div>
+  </div>
+  <div class="pf"><span>Big Binary Tech · bigbinarytech.com · business@bigbinarytech.com · 0316-6514166</span><span class="ref">BBT-ITB-TMS-2026-05</span></div>
+</div>
+
+<!-- ════ PAGE 13 · CLOSING ════ -->
+<div class="page closing">
+  <div class="closing-grid"></div>
+  <div class="closing-bar"></div>
+  <div class="closing-content">
+    <img src="bbt_logo_transparent.png" class="closing-logo" alt="Big Binary Tech">
+    <div class="closing-headline">
+      <span class="l1">Built for ITB.</span>
+      <span class="l2">By Big</span>
+      <span class="l3">Binary Tech.</span>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-box"><div class="contact-lbl">Website</div><div class="contact-val">bigbinarytech.com</div></div>
+      <div class="contact-box"><div class="contact-lbl">Email</div><div class="contact-val">business@bigbinarytech.com</div></div>
+      <div class="contact-box"><div class="contact-lbl">Phone</div><div class="contact-val">0316-6514166</div></div>
+      <div class="contact-box"><div class="contact-lbl">Address</div><div class="contact-val">444-Q Phase 2, DHA Lahore, Pakistan</div></div>
+    </div>
+    <div class="sig-row">
+      <div><div class="sig-line"></div><div class="sig-lbl">Big Binary Tech · Authorised Signatory</div></div>
+      <div><div class="sig-line"></div><div class="sig-lbl">IT Belt Company · Acceptance</div></div>
+      <div><div class="sig-line"></div><div class="sig-lbl">Date</div></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
